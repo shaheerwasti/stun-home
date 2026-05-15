@@ -1,0 +1,35 @@
+#modal-content-wrapper {
+    width: 100%;
+    height: 100%;
+    display: grid;
+    color: black;
+}
+
+#modal-title {
+    text-align: center;
+    line-height: normal;
+    font-family: 'Playfair Display', serif !important;
+    display: block;
+    margin: 0 auto;
+    font-weight: 400;
+    font-style: italic;
+    font-size: 25px;
+    box-sizing: border-box;
+    padding: 10px 0 10px 0;
+}
+
+#modal-footer {
+    justify-self: right;
+    align-self: center;
+}
+
+#modal-action-button {
+    margin-right: 30px;
+    background-color:#f9f7f1;
+    color: white;
+}
+
+#modal-cancel-button {
+    background-color: #4e4e4e;
+    color: white;
+}

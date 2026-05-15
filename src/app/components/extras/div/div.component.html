@@ -1,0 +1,66 @@
+<div class="main-div">
+<mat-card class="search-card" style="width: auto;height:auto">
+
+    <form [formGroup]="options">
+        <!-- <mat-checkbox [formControl]="hideRequiredControl">Hide required marker</mat-checkbox>
+        <div>
+          <label>Float label: </label>
+          <mat-radio-group [formControl]="floatLabelControl">
+            <mat-radio-button value="auto">Auto</mat-radio-button>
+            <mat-radio-button value="always">Always</mat-radio-button>
+          </mat-radio-group>
+        </div> -->
+    
+     <!--   <mat-form-field appearance="fill"
+            [hideRequiredMarker]="hideRequiredControl.value"
+            [floatLabel]="floatLabelControl.value">
+          <input matInput placeholder="Simple placeholder" required>
+        </mat-form-field>-->
+    
+        <mat-form-field style="width: auto;height:auto" appearance="fill" [floatLabel]="floatLabelControl.value">
+            <mat-label><mat-icon>search</mat-icon> <i> Write here</i></mat-label>
+          <input matInput style="width: auto;height:auto"  formControlName="search" placeholder="Keyword(s)">
+        </mat-form-field>
+     
+        <div>
+            <button mat-raised-button color="primary" (click)="fetch()" type="submit">Search</button>
+        </div>
+        <mat-toolbar-row style="height:30px!important">
+            <mat-label style="float: left;font-family: 'Playfair Display', serif;font-size: 14px;font-weight: 600;color: #544848d6;" for="">Gas : {{gas}}</mat-label>
+            <mat-label><img class="jpg-icon"  src="assets/ripple.gif" style="max-width:22px;"></mat-label>
+        </mat-toolbar-row>
+        <div style="float: left;font-size: 8px !important;font-weight: 100 !important;color: #544848d6;" for="">Gas Usage Updates Atomically</div>
+   
+            
+        
+        
+    </form> 
+
+</mat-card>
+<div class="line-seperator"></div>  
+</div>
+
+
+
+<div class="content">
+
+    <div class="columns">
+        <div *ngFor="let story of Fool" class="column disable-text-selection">
+            <div class='head'>
+                <span class='headline hl3' [innerHTML]="story.title"> </span>
+                <p>Author : {{story.author}} <br> Source : {{story.source.name}}</p>    
+                <span class='headline hl4' [innerHTML]="story.description"></span>
+
+            </div>
+                <p [innerHTML]="story.content"> </p>
+            <figure class="figure">
+                <img class="media" src="{{story.urlToImage}}" alt="">
+                <figcaption class="figcaption">
+                {{story.title}}
+                </figcaption>
+            </figure>
+            <a target="_blank" href="{{story.url}}">Source</a>
+        </div>
+    </div>
+ </div> 
+    

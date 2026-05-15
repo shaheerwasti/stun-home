@@ -1,0 +1,26 @@
+.footer{
+    height: 30px;
+color: #FFFFFF;
+padding-top: 10px;
+font-weight: bold;
+font-size: 12px !important;
+background-color: #000000a8;
+height: 40px;
+}
+
+/* A link that has not been visited */
+a:link {
+    color: rgb(204, 109, 124);
+}
+/* A link that has been visited */
+a:visited {
+    color: #1f8499;
+}
+/* A link that is hovered on */
+a:hover {
+    color: rgb(202, 200, 200);
+}
+/* A link that is selected */
+a:active {
+    color: #1f8499;
+}

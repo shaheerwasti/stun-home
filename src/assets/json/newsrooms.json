@@ -1,0 +1,74 @@
+[
+  {
+    "id": "chitralnews",
+    "nrName": "Chitral News",
+    "baseUrl": "https://chitralnews.com/",
+    "apiUrl": "https://chitralnews.com/wp-json/wp/v2/posts?per_page=5&_embed",
+    "logoUrl": "https://chitralnews.com/wp-content/uploads/2022/09/cropped-logo-big-32x32.png",
+    "storyCount": 8,
+    "priority": 1
+  },
+  {
+    "id": "chitraltoday",
+    "nrName": "Chitral Today",
+    "baseUrl": "https://www.chitraltoday.net/",
+    "apiUrl": "https://www.chitraltoday.net/wp-json/wp/v2/posts?per_page=5&_embed",
+    "logoUrl": "https://chitraltoday.net/wp-content/uploads/2025/07/cropped-cropped-cropped-chitraltoday-removebg-preview-1-32x32.png",
+    "storyCount": 8,
+    "priority": 2
+  },
+  {
+    "id": "dailytimes",
+    "nrName": "Daily Times",
+    "baseUrl": "https://dailytimes.com.pk/",
+    "apiUrl": "https://dailytimes.com.pk/wp-json/wp/v2/posts?per_page=5&_embed",
+    "logoUrl": "https://dailytimes.com.pk/favicon.ico",
+    "storyCount": 8,
+    "priority": 3
+  },
+  {
+    "id": "dailygwadartimes",
+    "nrName": "Daily Gwadar Times",
+    "baseUrl": "https://dailygwadartimes.com/",
+    "apiUrl": "https://dailygwadartimes.com/wp-json/wp/v2/posts?per_page=5&_embed",
+    "logoUrl": "https://dailygwadartimes.com/wp-content/uploads/2021/06/Gwadar-Times-And-Shal-Logo-main-min.jpg",
+    "storyCount": 8,
+    "priority": 4
+  },
+  {
+    "id": "profit",
+    "nrName": "Profit Pakistan Today",
+    "baseUrl": "https://profit.pakistantoday.com.pk/",
+    "apiUrl": "https://profit.pakistantoday.com.pk/wp-json/wp/v2/posts?per_page=5&_embed",
+    "logoUrl": "https://profit.pakistantoday.com.pk/wp-content/uploads/2021/10/Profit-logo-round-300x300.jpg",
+    "storyCount": 8,
+    "priority": 5
+  },
+  {
+    "id": "islamabadpost",
+    "nrName": "Islamabad Post",
+    "baseUrl": "https://islamabadpost.com.pk/",
+    "apiUrl": "https://islamabadpost.com.pk/wp-json/wp/v2/posts?per_page=5&_embed",
+    "logoUrl": "https://islamabadpost.com.pk/wp-content/uploads/2023/07/cropped-512-PX-32x32.jpg",
+    "storyCount": 8,
+    "priority": 6
+  },
+  {
+    "id": "propakistani",
+    "nrName": "ProPakistani",
+    "baseUrl": "https://propakistani.pk/",
+    "apiUrl": "https://propakistani.pk/wp-json/wp/v2/posts?per_page=5&_embed",
+    "logoUrl": "https://propakistani.pk/wp-content/uploads/2018/01/cropped-icon-1-32x32.png",
+    "storyCount": 8,
+    "priority": 7
+  },
+  {
+    "id": "ibcurdu",
+    "nrName": "IBC Urdu",
+    "baseUrl": "https://ibcurdu.com/",
+    "apiUrl": "https://ibcurdu.com/wp-json/wp/v2/posts?per_page=5&_embed",
+    "logoUrl": "https://ibcurdu.com/wp-content/uploads/2015/11/cropped-newsss-32x32.png",
+    "storyCount": 8,
+    "priority": 8
+  }
+]

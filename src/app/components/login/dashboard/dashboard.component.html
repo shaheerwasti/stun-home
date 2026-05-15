@@ -1,0 +1,14 @@
+<div class="container" style="margin-top: 80px; max-width: 600px;">
+  <div *ngIf="authService.currentUser as user" class="user-card">
+    <img [src]="user.avatar_url" [alt]="user.name"
+         style="width:80px;height:80px;border-radius:50%;margin-bottom:16px;">
+    <h2>{{ user.name || user.login }}</h2>
+    <p>GitHub username: <strong>{{ user.login }}</strong></p>
+  </div>
+  <div *ngIf="!authService.currentUser">
+    <p>Not signed in. <a routerLink="/sign-in">Sign in with GitHub</a></p>
+  </div>
+  <button mat-stroked-button color="warn" (click)="authService.SignOut()" style="margin-top:16px;">
+    Sign out
+  </button>
+</div>

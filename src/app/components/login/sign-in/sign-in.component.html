@@ -1,0 +1,59 @@
+<div class="signin-container">
+  <mat-card class="signin-card">
+    <mat-card-header>
+      <mat-card-title>
+        <fa-icon [icon]="faGithub" size="2x"></fa-icon>
+        Sign in with GitHub
+      </mat-card-title>
+      <mat-card-subtitle>Storytellers Union</mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content>
+
+      <!-- IDLE -->
+      <div *ngIf="step === 'idle'" class="step-idle">
+        <p>Click below to authenticate via GitHub. No password needed — GitHub will verify you.</p>
+        <button mat-raised-button color="primary" (click)="startDeviceFlow()">
+          <fa-icon [icon]="faGithub"></fa-icon>&nbsp; Continue with GitHub
+        </button>
+      </div>
+
+      <!-- AWAITING USER ACTION -->
+      <div *ngIf="step === 'awaiting_user'" class="step-code">
+        <p>1. Open the GitHub verification page:</p>
+        <button mat-stroked-button (click)="openVerificationUrl()">
+          Open {{ verificationUri }}
+        </button>
+        <p style="margin-top:16px">2. Enter this one-time code:</p>
+        <div class="code-block">
+          <span class="user-code">{{ userCode }}</span>
+          <button mat-icon-button title="Copy" (click)="copyCode()">
+            <mat-icon>content_copy</mat-icon>
+          </button>
+        </div>
+        <p style="margin-top:16px; color:#888;">Waiting for authorisation on GitHub…</p>
+        <mat-spinner diameter="32" style="margin:0 auto;"></mat-spinner>
+      </div>
+
+      <!-- POLLING -->
+      <div *ngIf="step === 'polling'" class="step-polling">
+        <mat-spinner diameter="32" style="margin:0 auto;"></mat-spinner>
+        <p>Signing you in…</p>
+      </div>
+
+      <!-- DONE -->
+      <div *ngIf="step === 'done'" class="step-done">
+        <mat-icon color="primary" style="font-size:48px;height:48px;width:48px;">check_circle</mat-icon>
+        <p>Signed in! Redirecting…</p>
+      </div>
+
+      <!-- ERROR -->
+      <div *ngIf="step === 'error'" class="step-error">
+        <mat-icon color="warn">error_outline</mat-icon>
+        <p>{{ errorMessage }}</p>
+        <button mat-button color="primary" (click)="step = 'idle'">Try again</button>
+      </div>
+
+    </mat-card-content>
+  </mat-card>
+</div>

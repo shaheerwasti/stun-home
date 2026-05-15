@@ -1,0 +1,28 @@
+<div id="modal-content-wrapper">
+    <header id="modal-header">
+        
+    </header>
+    <section id="modal-body">
+        <span id="modal-title" class='headline hl3' [innerHTML]="story.title">
+    </span>
+    <p mat-dialog-content style="text-align: justify;" [innerHTML]="story.content"></p>
+        
+       <!--<div  style="text-align: justify;" [innerHTML]="story.content"></div>-->
+        
+        <div [hidden]="!show">
+        <img class="" style="width: 100%;display: block;" src="../../../assets/404.gif" alt="404">
+        <div mat-dialog-content><p style="margin-top: 15px;">Unable to find your requested story due to a few reasons, but not limited to, the following: </p>
+        <ul>
+            <li>Link is not correct</li>
+            <li>Story publisher removed the story</li>
+            <li>Due to a technical issue from STUN</li>
+        </ul>
+        </div>
+    </div>
+    </section>
+    <footer id="modal-footer">
+        <button mat-raised-button id="modal-cancel-button" (click)="closeModal()">
+            Close
+        </button>
+    </footer>
+</div>

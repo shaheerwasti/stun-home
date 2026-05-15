@@ -1,0 +1,90 @@
+<div>
+    <div *ngFor="let item of newsroom" class="head"> <!---->
+        <a style="float:left"><button class="btt" (click) ="toggle.emit()"> <mat-icon >highlight_off</mat-icon> </button></a>
+        <div style="float: left;"></div>
+        <div class="headerobjectswrapper">
+            <div class="weatherforcastbox">
+                        <figure class="figure">
+                            <img class="media" src="{{item.logoUrl}}" alt="{{item.nrName}}">
+                        </figure>
+            </div>
+            <header style="font-size: 35px !important;">{{item.nrName}}</header>
+        </div>
+    </div>
+    
+    
+    <div class="content">
+    <div class="columns">
+    <div *ngFor="let story of stories" class="column disable-text-selection">
+
+<mat-accordion>     
+  <mat-expansion-panel (opened)="panelOpenState = true"
+  (closed)="panelOpenState = false">
+<mat-expansion-panel-header style="height: auto;">
+<mat-panel-title>
+    <div class='head'>
+        <span class='headline hl3' [innerHTML]="story.title">
+        </span>
+ 
+        <button style="margin: 1%;" mat-icon-button
+        shareButton="twitter"
+        url="https://app.storytellersunion.org/_?id={{story.id}}&tag={{tag}}"
+        description ="{{story.title}}"
+        #twtBtn="shareButton"
+        >
+  <fa-icon *ngIf="twtBtn" [icon]="faTwitter" size="sm"></fa-icon>
+</button>
+<!--[style.color]="twtBtn?.color"
+  [style.color]="twtBtn?.color"
+-->
+<button style="margin: 1%;" mat-icon-button
+  shareButton="whatsapp"
+  url="https://app.storytellersunion.org/_?id={{story.id}}&tag={{tag}}"
+  description ="{{story.title}}"
+  #waBtn="shareButton"
+  [style.color]="waBtn?.color">
+<fa-icon *ngIf="waBtn" [icon]="faWhatsapp" size="sm"></fa-icon>
+</button>
+
+<button style="margin: 1%;" mat-icon-button
+        shareButton="telegram"
+        url="https://app.storytellersunion.org/_?id={{story.id}}&tag={{tag}}"
+        description ="{{story.title}}"
+        #tgBtn="shareButton"
+        >
+  <fa-icon *ngIf="tgBtn" [icon]="faTelegram" size="sm"></fa-icon>
+</button>
+
+        
+        <span class='headline hl4' [innerHTML]="">
+            {{story.author}} <br> {{story.publishedAt}}
+        </span>
+        <!--<span></span>-->
+    </div>
+
+</mat-panel-title>
+<!--<mat-panel-description>
+Currently I am {{panelOpenState ? 'open' : 'closed'}}
+</mat-panel-description>-->
+</mat-expansion-panel-header>
+<p style="text-align: justify;" [innerHTML]="story.content.body.innerText"></p>
+<figure class="figure">
+    <img class="media" src="{{story.urlToImage}}" alt="">
+    <figcaption class="figcaption">
+    {{story.title}}
+    </figcaption>
+</figure>
+</mat-expansion-panel>
+</mat-accordion>
+
+    
+    </div>
+    </div>
+    
+    
+    </div> 
+
+    </div>
+    
+    
+    

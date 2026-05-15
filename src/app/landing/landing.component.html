@@ -1,0 +1,193 @@
+<mat-tab-group mat-align-tabs="center">
+    <mat-tab>
+        <ng-template mat-tab-label>
+            Newsrooms
+            <mat-icon>article</mat-icon>
+        </ng-template>
+
+        <div [ngStyle]="{'display': isloadshow ? 'initial': 'none'}">
+            <div class="columns" style="margin: 2%;">
+                <div class="column" *ngFor="let item of newsroomsfake; index as i; last as isLast">
+                    <div class="timeline-item">
+                        <div class="animated-background">
+                            <div class="background-masker header-top"></div>
+                            <div class="background-masker header-left"></div>
+                            <div class="background-masker header-right"></div>
+                            <div class="background-masker header-bottom"></div>
+                            <div class="background-masker subheader-left"></div>
+                            <div class="background-masker subheader-right"></div>
+                            <div class="background-masker subheader-bottom"></div>
+                            <div class="background-masker content-top"></div>
+                            <div class="background-masker content-first-end"></div>
+                            <div class="background-masker content-second-line"></div>
+                            <div class="background-masker content-second-end"></div>
+                            <div class="background-masker content-third-line"></div>
+                            <div class="background-masker content-third-end"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <app-body [ngStyle]="{'display' : show16 ? 'initial' : 'none'}" (toggle)=toggle(16)></app-body>
+        <div [@slideInOutAnimation] id="lightroom" [ngStyle]="{'display' : lightroom ? 'initial' : 'none'}">
+
+            <div class="columns" style="margin: 2%;">
+                <div class="column" *ngFor="let item of sorter; index as i; last as isLast">
+                    <div [ngStyle]="{'display': isloadshow ? 'initial': 'none'}">
+                        <div class="timeline-item">
+                            <div class="animated-background">
+                                <div class="background-masker header-top"></div>
+                                <div class="background-masker header-left"></div>
+                                <div class="background-masker header-right"></div>
+                                <div class="background-masker header-bottom"></div>
+                                <div class="background-masker subheader-left"></div>
+                                <div class="background-masker subheader-right"></div>
+                                <div class="background-masker subheader-bottom"></div>
+                                <div class="background-masker content-top"></div>
+                                <div class="background-masker content-first-end"></div>
+                                <div class="background-masker content-second-line"></div>
+                                <div class="background-masker content-second-end"></div>
+                                <div class="background-masker content-third-line"></div>
+                                <div class="background-masker content-third-end"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <!---->
+                    <div [ngStyle]="{'display': isdivshow ? 'initial': 'none'}">
+                        <a><button style="background-color: transparent !important;border: 0px;" class="btn btn-success"
+                                (click)='getNews(item.id,item.baseUrl,item.storyCount,i)'>
+                                <div style="float: left;
+                        height: 120px;
+                        position: relative;
+                        width: 147px;
+                        background-color: rgba(0, 0, 0, 0.1);
+                        border-radius: 1px;
+                        display:flex;
+                        align-items:center;
+                        justify-content:center;">
+                                    <img style="vertical-align: middle;width:80%" class="media"
+                                        src="{{item.logoUrl}}" />
+                                </div>
+                                <!-- *ngIf="isLast"  (load)="showme(item.id)"-->
+
+                            </button>
+                            <p style="vertical-align: middle">{{item.nrName}}</p>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </mat-tab>
+
+    <mat-tab>
+
+        <ng-template mat-tab-label>
+            Trends
+            <mat-icon>trending_up</mat-icon>
+        </ng-template>
+
+
+        <div style="margin-bottom:0px" class="head">
+            <div class="headerobjectswrapper">
+                <!-- *ngIf="authService.isLoggedIn" -->
+                <div class="main-div">
+                    <mat-card class="search-card" style="width: auto;height:auto">
+                        <mat-card-subtitle>
+                            <mat-icon>
+                                timeline
+                            </mat-icon>is in α launch
+                        </mat-card-subtitle>
+                        <form [formGroup]="myForm" class="example-form">
+                            <mat-form-field style="width: auto;height:auto" appearance="fill">
+                                <mat-label>Region</mat-label>
+                                <input type="text" matInput [formControl]="myControl" [matAutocomplete]="auto">
+                                <mat-autocomplete #auto="matAutocomplete">
+                                    <mat-option *ngFor="let option of filteredOptions | async" [value]="option.name">
+                                        {{option.name}}
+                                    </mat-option>
+                                </mat-autocomplete>
+                                <mat-error *ngIf="myControl.errors?.required">
+                                    *Required
+                                </mat-error>
+                                <mat-error *ngIf="myControl.hasError('forbiddenNames')">
+                                    Enter value from suggested one only,
+                                    <strong>'{{myControl.errors.forbiddenNames.value}}'</strong> is not
+                                    allowed.
+                                </mat-error>
+                            </mat-form-field>
+
+                            <div *ngIf="!myControl.errors"><button mat-fab color="primary"
+                                    (click)="getTrends(myControl.value)"
+                                    aria-label="Example icon button with a delete icon">
+                                    <mat-icon>search</mat-icon>
+                                </button></div>
+                            <!-- <mat-hint align="end">Enter your region or country, by default it is set to Pakistan ^</mat-hint>
+                               mat-autocomplete = [displayWith]="displayFn"
+                                <div><button mat-fab color="primary" (click)="getTrends()"  aria-label="Example icon button with a delete icon">
+                                    <mat-icon>trending_down</mat-icon>
+                                  </button></div>-->
+                        </form>
+                    </mat-card>
+                </div>
+                <!--*ngIf="!authService.isLoggedIn"-->
+                <div style="float: right;">
+                    <span class="material-icons" (click)="openSnackBar()">
+                        info
+                    </span>
+                </div>
+                <header
+                    style="font-size: 10px !important;margin-bottom: 0px; font-weight: normal;text-transform: lowercase !important;">
+                    <b>Trends as of :</b> {{as_of}}
+                </header>
+            </div>
+        </div>
+
+        <div class="columns disable-text-selection" style="margin: 2%;">
+            <div *ngFor="let trend of trends; let i = index" class="column">
+
+                <div class='head'>
+                    <span class='headline hl7' [innerHTML]="trend.name"></span>
+                    <figure class="figure">
+                        <figcaption class="figcaption">
+                            ( <a href="{{trend.url}}" target="_blank">link</a> - count : {{trend.tweet_volume}})
+                        </figcaption>
+                    </figure>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="subhead" style="text-transform: lowercase !important;font-size: 10px !important;">
+            Finding the most acurate trends is not possible. These trends are asserted from twitter using WOEID:
+            '{{wehereOnEarthId.woeid}}', CC: '{{wehereOnEarthId.countryCode}}' and verified against our internal network
+            contracts
+        </div>
+    </mat-tab>
+
+    <mat-tab>
+        <ng-template mat-tab-label>
+            Storybase
+            <mat-icon>flash_on</mat-icon>
+            Pro
+        </ng-template>
+
+        <div *ngIf="!authService.isLoggedIn">
+            <p style="margin-top: 12px;">Take Control Of Your Stories (Login Requried To See this Section)</p>
+
+            <app-sign-in></app-sign-in>
+        </div>
+        <div *ngIf="authService.isLoggedIn">
+            <app-div></app-div>
+        </div>
+    </mat-tab>
+
+</mat-tab-group>
+
+
+<ngx-ui-loader></ngx-ui-loader>
+<!--    </div>
+
+      </mat-sidenav-content>
+  </mat-sidenav-container>
+</div> -->

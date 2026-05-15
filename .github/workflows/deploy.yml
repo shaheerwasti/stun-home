@@ -1,0 +1,47 @@
+name: Build & Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm install --legacy-peer-deps
+
+      # Inject secrets into environment.prod.ts at build time
+      - name: Patch production environment
+        run: |
+          cat > src/environments/environment.prod.ts << EOF
+          export const environment = {
+            production: true,
+            gtmId: '${{ secrets.GTM_ID }}',
+            githubClientId: '${{ secrets.GITHUB_CLIENT_ID_OAUTH || ''Ov23liKkJKgXxZL5fBZE'' }}',
+            gistNewsroomsId: '${{ secrets.GIST_NEWSROOMS_ID }}'
+          };
+          EOF
+
+      - name: Build
+        run: npm run build -- --configuration production --base-href "/${{ github.event.repository.name }}/"
+
+      - name: Deploy to GitHub Pages
+        uses: peaceiris/actions-gh-pages@v3
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./public
