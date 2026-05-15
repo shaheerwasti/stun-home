@@ -1,0 +1,146 @@
+[
+  {
+    "id": "chitralnews",
+    "nrName": "Chitral News",
+    "baseUrl": "https://chitralnews.com/",
+    "apiUrl": "https://chitralnews.com/wp-json/wp/v2/posts?per_page=5&_embed",
+    "logoUrl": "https://chitralnews.com/wp-content/uploads/2019/09/cropped-logo2-1.png",
+    "storyCount": 5,
+    "priority": 1
+  },
+  {
+    "id": "chitraltoday",
+    "nrName": "Chitral Today",
+    "baseUrl": "https://www.chitraltoday.net/",
+    "apiUrl": "https://www.chitraltoday.net/wp-json/wp/v2/posts/?categories=6&per_page=5&_embed",
+    "logoUrl": "https://www.chitraltoday.net/wp-content/uploads/2020/01/cropped-logo.png",
+    "storyCount": 5,
+    "priority": 2
+  },
+  {
+    "id": "dailytimes",
+    "nrName": "Daily Times",
+    "baseUrl": "https://dailytimes.com.pk/",
+    "apiUrl": "https://dailytimes.com.pk/wp-json/wp/v2/posts?per_page=5",
+    "logoUrl": "https://dailytimes.com.pk/wp-content/uploads/2017/12/DailyTimesLogo.png",
+    "storyCount": 5,
+    "priority": 3
+  },
+  {
+    "id": "dailygwadartimes",
+    "nrName": "Daily Gwadar Times",
+    "baseUrl": "https://dailygwadartimes.com/",
+    "apiUrl": "https://dailygwadartimes.com/wp-json/wp/v2/posts?per_page=5",
+    "logoUrl": "https://dailygwadartimes.com/wp-content/uploads/2019/10/logo.png",
+    "storyCount": 5,
+    "priority": 4
+  },
+  {
+    "id": "profit",
+    "nrName": "Profit by Pakistan Today",
+    "baseUrl": "https://profit.pakistantoday.com.pk/",
+    "apiUrl": "https://profit.pakistantoday.com.pk/wp-json/wp/v2/posts?per_page=5&_embed",
+    "logoUrl": "https://profit.pakistantoday.com.pk/wp-content/uploads/2018/09/profit-logo.png",
+    "storyCount": 5,
+    "priority": 5
+  },
+  {
+    "id": "frontierpost",
+    "nrName": "The Frontier Post",
+    "baseUrl": "https://thefrontierpost.com/",
+    "apiUrl": "https://thefrontierpost.com/wp-json/wp/v2/posts?per_page=5&_embed",
+    "logoUrl": "https://thefrontierpost.com/wp-content/uploads/2019/07/logo.png",
+    "storyCount": 5,
+    "priority": 6
+  },
+  {
+    "id": "kmsnews",
+    "nrName": "KMS News",
+    "baseUrl": "https://kmsnews.org/news/",
+    "apiUrl": "https://kmsnews.org/news/wp-json/wp/v2/posts?per_page=8&_embed",
+    "logoUrl": "https://kmsnews.org/news/wp-content/uploads/2019/10/kms-logo.png",
+    "storyCount": 8,
+    "priority": 7
+  },
+  {
+    "id": "eutimes",
+    "nrName": "EU Times",
+    "baseUrl": "https://eutimes.net/",
+    "apiUrl": "https://eutimes.net/wp-json/wp/v2/posts?per_page=5",
+    "logoUrl": "https://eutimes.net/wp-content/uploads/eutimes-logo.png",
+    "storyCount": 5,
+    "priority": 8
+  },
+  {
+    "id": "islamabadpost",
+    "nrName": "Islamabad Post",
+    "baseUrl": "https://islamabadpost.com.pk/",
+    "apiUrl": "https://islamabadpost.com.pk/wp-json/wp/v2/posts?per_page=5",
+    "logoUrl": "https://islamabadpost.com.pk/wp-content/uploads/2019/07/logo.png",
+    "storyCount": 5,
+    "priority": 9
+  },
+  {
+    "id": "lhrtimes",
+    "nrName": "LHR Times",
+    "baseUrl": "https://www.lhrtimes.com/",
+    "apiUrl": "https://www.lhrtimes.com/wp-json/wp/v2/posts?per_page=5&_embed",
+    "logoUrl": "https://www.lhrtimes.com/wp-content/uploads/2020/01/logo.png",
+    "storyCount": 5,
+    "priority": 10
+  },
+  {
+    "id": "customstoday",
+    "nrName": "Customs Today",
+    "baseUrl": "https://customstoday.com.pk/",
+    "apiUrl": "https://customstoday.com.pk/wp-json/wp/v2/posts?per_page=5&_embed",
+    "logoUrl": "https://customstoday.com.pk/wp-content/uploads/2019/01/logo.png",
+    "storyCount": 5,
+    "priority": 11
+  },
+  {
+    "id": "mashriqtv",
+    "nrName": "Mashriq TV",
+    "baseUrl": "https://mashriqtv.pk/",
+    "apiUrl": "https://mashriqtv.pk/wp-json/wp/v2/posts?categories=43,44&per_page=8&_embed",
+    "logoUrl": "https://mashriqtv.pk/wp-content/uploads/2019/08/mashriq-logo.png",
+    "storyCount": 8,
+    "priority": 12
+  },
+  {
+    "id": "globalnews",
+    "nrName": "Global News CA",
+    "baseUrl": "https://globalnews.ca/",
+    "apiUrl": "https://globalnews.ca/wp-json/wp/v2/posts?per_page=8&_embed",
+    "logoUrl": "https://globalnews.ca/wp-content/themes/globalNewsNg/assets/images/global-news-logo.svg",
+    "storyCount": 8,
+    "priority": 13
+  },
+  {
+    "id": "thebusiness",
+    "nrName": "The Business",
+    "baseUrl": "https://thebusiness.com.pk/",
+    "apiUrl": "https://thebusiness.com.pk/wp-json/wp/v2/posts?categories=29,24,3523,19407&per_page=8&_embed",
+    "logoUrl": "https://thebusiness.com.pk/wp-content/uploads/2019/11/logo.png",
+    "storyCount": 8,
+    "priority": 14
+  },
+  {
+    "id": "propakistani",
+    "nrName": "ProPakistani",
+    "baseUrl": "https://propakistani.pk/",
+    "apiUrl": "https://propakistani.pk/wp-json/wp/v2/posts?per_page=8&_embed",
+    "logoUrl": "https://propakistani.pk/wp-content/themes/propakistani/images/propakistani-logo.png",
+    "storyCount": 8,
+    "priority": 15
+  },
+  {
+    "id": "ibcurdu",
+    "nrName": "IBC Urdu",
+    "baseUrl": "https://ibcurdu.com/",
+    "apiUrl": "https://ibcurdu.com/wp-json/wp/v2/posts?per_page=8&_embed",
+    "logoUrl": "https://ibcurdu.com/wp-content/uploads/2020/01/ibc-urdu-logo.png",
+    "storyCount": 8,
+    "priority": 16
+  }
+]
