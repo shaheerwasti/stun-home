@@ -32,7 +32,7 @@ jobs:
           export const environment = {
             production: true,
             gtmId: '${{ secrets.GTM_ID }}',
-            githubClientId: '${{ secrets.GITHUB_CLIENT_ID_OAUTH || ''Ov23liKkJKgXxZL5fBZE'' }}',
+            githubClientId: 'Ov23liKkJKgXxZL5fBZE',
             gistNewsroomsId: '${{ secrets.GIST_NEWSROOMS_ID }}'
           };
           EOF
