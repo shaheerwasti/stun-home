@@ -11,7 +11,7 @@ const routes: Routes = [
   { path: 'dashboard', component: DashboardComponent, canActivate: [AuthGuard] },
   { path: 'sign-in', component: SignInComponent },
   { path: 'fooler', component: DivComponent },
-  { path: '', redirectTo: '/_', pathMatch: 'full' },
+  { path: '', redirectTo: '_', pathMatch: 'full' },
   { path: '**', redirectTo: '_', pathMatch: 'full' },
 ];
 
