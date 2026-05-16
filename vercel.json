@@ -3,6 +3,8 @@
   "functions": {
     "api/search.js":        { "memory": 512, "maxDuration": 10 },
     "api/github-device.js": { "memory": 128, "maxDuration": 10 },
-    "api/github-token.js":  { "memory": 128, "maxDuration": 10 }
+    "api/github-token.js":  { "memory": 128, "maxDuration": 10 },
+    "api/pulses.js":        { "memory": 256, "maxDuration": 15 },
+    "api/pulse-vote.js":    { "memory": 128, "maxDuration": 10 }
   }
 }

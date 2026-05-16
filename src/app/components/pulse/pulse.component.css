@@ -1,0 +1,144 @@
+.pulse-wrapper {
+  padding: 16px 20px 32px;
+  font-family: 'Playfair Display', Georgia, serif;
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+.pulse-header {
+  border-bottom: 3px double #222;
+  padding-bottom: 8px;
+  margin-bottom: 20px;
+}
+
+.pulse-title {
+  display: block;
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: #111;
+}
+
+.pulse-sub {
+  display: block;
+  font-size: 11px;
+  font-family: 'Source Serif Pro', Georgia, serif;
+  color: #666;
+  letter-spacing: 1px;
+  margin-top: 4px;
+  text-transform: uppercase;
+}
+
+.pulse-loading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #666;
+  padding: 24px 0;
+  font-size: 13px;
+}
+
+.pulse-empty {
+  text-align: center;
+  padding: 40px 0;
+  color: #888;
+}
+
+.pulse-empty mat-icon {
+  font-size: 36px;
+  height: 36px;
+  width: 36px;
+  display: block;
+  margin: 0 auto 8px;
+}
+
+.pulse-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.pulse-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.pulse-item:last-child {
+  border-bottom: none;
+}
+
+.happening-text {
+  flex: 1;
+  font-size: 14px;
+  line-height: 1.45;
+  color: #222;
+  font-family: 'Playfair Display', Georgia, serif;
+  transition: color 0.2s;
+}
+
+.happening-text.voted-up { color: #2e7d32; }
+.happening-text.voted-down { color: #b71c1c; }
+
+.vote-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: none;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  padding: 4px 8px;
+  cursor: pointer;
+  min-width: 42px;
+  transition: background 0.15s, border-color 0.15s;
+  line-height: 1;
+}
+
+.vote-btn:not([disabled]):hover {
+  background: #f5f5f5;
+  border-color: #888;
+}
+
+.vote-btn[disabled] {
+  cursor: default;
+}
+
+.vote-btn.up.voted {
+  background: #e8f5e9;
+  border-color: #2e7d32;
+  color: #2e7d32;
+}
+
+.vote-btn.down.voted {
+  background: #ffebee;
+  border-color: #b71c1c;
+  color: #b71c1c;
+}
+
+.vote-btn.muted {
+  opacity: 0.3;
+}
+
+.vote-btn mat-icon {
+  font-size: 16px;
+  height: 16px;
+  width: 16px;
+}
+
+.vote-count {
+  font-size: 11px;
+  font-family: 'Courier New', monospace;
+  margin-top: 2px;
+}
+
+.pulse-footer {
+  margin-top: 20px;
+  font-size: 10px;
+  color: #aaa;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  text-align: center;
+}

@@ -3,8 +3,6 @@ import * as moment from 'moment';
 import { ApiService } from '../services/api.service';
 import { AuthService } from '../services/auth.service';
 import { DataService } from "../services/data.service";
-import { TrendsSnackbarComponent } from '../components/extras/trends-snackbar/trends-snackbar.component';
-import * as _ from 'lodash';
 import * as R from 'ramda';
 import { NgxUiLoaderService } from 'ngx-ui-loader';
 import { Meta } from '@angular/platform-browser';
@@ -17,11 +15,8 @@ import {MediaMatcher} from '@angular/cdk/layout';
 import {newsroom} from '../shared/nr';
 import {whereOnEarthid} from '../shared/woeid';
 import { Story } from '../shared/story';
-import { forbiddenNamesValidator as RequireMatch } from '../shared/requireMatch';
-//const googleTrends = require('google-trends-api');
-import {FormGroup,FormControl,Validators,ValidatorFn,AbstractControl} from '@angular/forms';
-import {MatSnackBar} from '@angular/material/snack-bar';
-import {Observable,BehaviorSubject} from 'rxjs';
+import {FormGroup,FormControl,Validators} from '@angular/forms';
+import {Observable} from 'rxjs';
 import {map, startWith} from 'rxjs/operators';
 import * as woeidfl from '../../assets/json/woeid.json';
 
@@ -97,8 +92,6 @@ export class LandingComponent implements OnInit {
   lightroom: boolean = true;
   errorMessage: string = '';
   datetime: any =[];
-  trends: any=[];
-  trendsUnavailable: boolean = false;
   errors: any=[];
   nav: any=[];
   as_of: any=[];
@@ -106,7 +99,6 @@ export class LandingComponent implements OnInit {
   story: Story[]=[];
   newsrooms: newsroom[] =[];
   woeid:  any  = (woeidfl  as  any).default[0].data;
-  wehereOnEarthId;
   sorter: newsroom[]=[];
   finalObj: any=[];
   newsroomsfake: any =[1,2,3,4,5,6,7,8,9,1,1,1,1,1,1];
@@ -118,11 +110,10 @@ export class LandingComponent implements OnInit {
   topPosToStartShowing = 100;
   //message is part of shared data service and gets the stories for a called newsroom (child component in main/body get the message from shared data service)
   message:any;
-  durationInSeconds = 5;
   myForm:FormGroup;
   myControl = new FormControl();
   options: User[] = [];
-  filteredOptions: Observable<User[]>;
+  filteredOptions: Observable<any[]>;
   @HostListener('window:scroll', [])
     checkScroll() {
     let pos = (window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop) + document.documentElement.offsetHeight;
@@ -134,7 +125,7 @@ export class LandingComponent implements OnInit {
     }
   }
   
-  constructor(private api: ApiService,private ngxService: NgxUiLoaderService,private meta: Meta, private route: ActivatedRoute, private gtmService: GoogleTagManagerService, public matDialog: MatDialog,changeDetectorRef: ChangeDetectorRef, media: MediaMatcher,public authService: AuthService,private data: DataService,private _snackBar: MatSnackBar) {
+  constructor(private api: ApiService,private ngxService: NgxUiLoaderService,private meta: Meta, private route: ActivatedRoute, private gtmService: GoogleTagManagerService, public matDialog: MatDialog,changeDetectorRef: ChangeDetectorRef, media: MediaMatcher,public authService: AuthService,private data: DataService) {
     //SEO TAGS
     this.meta.addTag({ name: 'description', content: 'Register your newsroom with our network to increase 10% viewership in just first month for free' });
     this.meta.addTag({ name: 'author', content: 'Storytellers Union' });
@@ -197,27 +188,11 @@ export class LandingComponent implements OnInit {
     const modalDialog = this.matDialog.open(ModalComponent, dialogConfig);
   }
   
-  openSnackBar() {
-    this._snackBar.openFromComponent(TrendsSnackbarComponent, {
-      duration: this.durationInSeconds * 1000,
-    });
-  }
   ngOnInit(): void {
     this.getWoeid();
     //console.log(this.options);
     
-    this.myForm = new FormGroup({          
-      'name':new FormControl('') //note, can have up to 3 Constructor Params: default value, validators, AsyncValidators
-  })
-
-  this.myControl = new FormControl(null, [
-    Validators.required,
-    RequireMatch(this.woeid)
-  ]);
-  
-    // this.ngxService.start();
     this.breakpoint = (window.innerWidth <= 1286) ? 3 : 4;
-    this.getTrends(null)
     //Get all the newsrooms from the soruce
     this.getNrs();
         
@@ -414,34 +389,6 @@ export class LandingComponent implements OnInit {
   }
 
   
-  //getting twitter trends
-  getTrends(vali)
-  { 
-    
-    
-    const woeidval = vali == null ? null : (this.woeid.filter(e => Object.values(e).some(v => String(v).includes(vali)))[0]?.woeid ?? null);
-    this.wehereOnEarthId = vali == null
-      ? { woeid: 23424922, countryCode: 'PK' }
-      : (this.woeid.filter(e => Object.values(e).some(v => String(v).includes(vali)))[0] ?? { woeid: 23424922, countryCode: 'PK' });
-
-    this.trendsUnavailable = false;
-    this.api.trendsfeedfeed(woeidval).subscribe((res: any) => {
-      if (!res || !res[0] || !res[0].trends) {
-        this.trendsUnavailable = true;
-        return;
-      }
-      this.trends = [];
-      const dump = res[0].trends;
-      this.as_of = new Date(res[0].as_of);
-      for (const d of (dump as any)) {
-        this.trends.push({ name: d.name, url: d.url, tweet_volume: d.tweet_volume });
-      }
-    }, () => {
-      this.trendsUnavailable = true;
-    });
-    
-  }
-
   toggle(id){
 
    if(id==16){this.show16 = this.show16 ? false : true;}

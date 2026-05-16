@@ -1,0 +1,58 @@
+<div class="pulse-wrapper">
+
+  <div class="pulse-header">
+    <span class="pulse-title">WORLD PULSE</span>
+    <span class="pulse-sub">Signal what matters · one cast per happening · resets daily</span>
+  </div>
+
+  <div *ngIf="loading" class="pulse-loading">
+    <mat-progress-spinner mode="indeterminate" diameter="32" color="primary"></mat-progress-spinner>
+    <span>Reading the world…</span>
+  </div>
+
+  <div *ngIf="error && !loading" class="pulse-empty">
+    <mat-icon>signal_wifi_off</mat-icon>
+    <p>Could not reach the pulse. Check back shortly.</p>
+  </div>
+
+  <div *ngIf="!loading && !error && happenings.length === 0" class="pulse-empty">
+    <mat-icon>hourglass_empty</mat-icon>
+    <p>No happenings yet — pulse refreshes at the top of each day.</p>
+  </div>
+
+  <ul *ngIf="!loading && !error && happenings.length > 0" class="pulse-list">
+    <li *ngFor="let h of happenings" class="pulse-item">
+
+      <button class="vote-btn up"
+              [class.voted]="h.userVote === 'up'"
+              [class.muted]="h.userVote === 'down'"
+              [disabled]="!!h.userVote"
+              (click)="castVote(h, 'up')"
+              title="Signal this matters">
+        <mat-icon>arrow_upward</mat-icon>
+        <span class="vote-count">{{ h.up }}</span>
+      </button>
+
+      <span class="happening-text" [class.voted-up]="h.userVote === 'up'" [class.voted-down]="h.userVote === 'down'">
+        {{ h.text }}
+      </span>
+
+      <button class="vote-btn down"
+              [class.voted]="h.userVote === 'down'"
+              [class.muted]="h.userVote === 'up'"
+              [disabled]="!!h.userVote"
+              (click)="castVote(h, 'down')"
+              title="Signal this needs attention">
+        <mat-icon>arrow_downward</mat-icon>
+        <span class="vote-count">{{ h.down }}</span>
+      </button>
+
+    </li>
+  </ul>
+
+  <div *ngIf="!loading && !error && happenings.length > 0" class="pulse-footer">
+    <span *ngIf="persistenceEnabled">Signals are shared · verified by your network fingerprint</span>
+    <span *ngIf="!persistenceEnabled">Signals tracked locally · shared counting coming soon</span>
+  </div>
+
+</div>

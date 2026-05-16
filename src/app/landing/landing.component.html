@@ -81,92 +81,11 @@
     </mat-tab>
 
     <mat-tab>
-
         <ng-template mat-tab-label>
-            Trends
-            <mat-icon>trending_up</mat-icon>
+            Pulse
+            <mat-icon>sensors</mat-icon>
         </ng-template>
-
-
-        <div style="margin-bottom:0px" class="head">
-            <div class="headerobjectswrapper">
-                <!-- *ngIf="authService.isLoggedIn" -->
-                <div class="main-div">
-                    <mat-card class="search-card" style="width: auto;height:auto">
-                        <mat-card-subtitle>
-                            <mat-icon>
-                                timeline
-                            </mat-icon>is in α launch
-                        </mat-card-subtitle>
-                        <form [formGroup]="myForm" class="example-form">
-                            <mat-form-field style="width: auto;height:auto" appearance="fill">
-                                <mat-label>Region</mat-label>
-                                <input type="text" matInput [formControl]="myControl" [matAutocomplete]="auto">
-                                <mat-autocomplete #auto="matAutocomplete">
-                                    <mat-option *ngFor="let option of filteredOptions | async" [value]="option.name">
-                                        {{option.name}}
-                                    </mat-option>
-                                </mat-autocomplete>
-                                <mat-error *ngIf="myControl.errors?.required">
-                                    *Required
-                                </mat-error>
-                                <mat-error *ngIf="myControl.hasError('forbiddenNames')">
-                                    Enter value from suggested one only,
-                                    <strong>'{{myControl.errors.forbiddenNames.value}}'</strong> is not
-                                    allowed.
-                                </mat-error>
-                            </mat-form-field>
-
-                            <div *ngIf="!myControl.errors"><button mat-fab color="primary"
-                                    (click)="getTrends(myControl.value)"
-                                    aria-label="Example icon button with a delete icon">
-                                    <mat-icon>search</mat-icon>
-                                </button></div>
-                            <!-- <mat-hint align="end">Enter your region or country, by default it is set to Pakistan ^</mat-hint>
-                               mat-autocomplete = [displayWith]="displayFn"
-                                <div><button mat-fab color="primary" (click)="getTrends()"  aria-label="Example icon button with a delete icon">
-                                    <mat-icon>trending_down</mat-icon>
-                                  </button></div>-->
-                        </form>
-                    </mat-card>
-                </div>
-                <!--*ngIf="!authService.isLoggedIn"-->
-                <div style="float: right;">
-                    <span class="material-icons" (click)="openSnackBar()">
-                        info
-                    </span>
-                </div>
-                <header
-                    style="font-size: 10px !important;margin-bottom: 0px; font-weight: normal;text-transform: lowercase !important;">
-                    <b>Trends as of :</b> {{as_of}}
-                </header>
-            </div>
-        </div>
-
-        <div *ngIf="trendsUnavailable" class="trends-offline">
-            <mat-icon style="font-size:36px;height:36px;width:36px;color:#aaa;">wifi_off</mat-icon>
-            <p style="margin-top:8px;color:#666;font-family:'Playfair Display',serif;">
-                Twitter / X trends are currently unavailable.<br>
-                <span style="font-size:12px;font-weight:normal;">The trends API now requires a paid subscription.</span>
-            </p>
-        </div>
-
-        <div *ngIf="!trendsUnavailable" class="columns disable-text-selection" style="margin: 2%;">
-            <div *ngFor="let trend of trends; let i = index" class="column">
-                <div class='head'>
-                    <span class='headline hl7' [innerHTML]="trend.name"></span>
-                    <figure class="figure">
-                        <figcaption class="figcaption">
-                            (<a href="{{trend.url}}" target="_blank">link</a> — {{trend.tweet_volume | number}} tweets)
-                        </figcaption>
-                    </figure>
-                </div>
-            </div>
-        </div>
-
-        <div *ngIf="!trendsUnavailable" class="subhead" style="text-transform:lowercase;font-size:10px;">
-            Trends sourced via Twitter/X for WOEID: '{{wehereOnEarthId?.woeid}}', CC: '{{wehereOnEarthId?.countryCode}}'
-        </div>
+        <app-pulse></app-pulse>
     </mat-tab>
 
     <mat-tab>

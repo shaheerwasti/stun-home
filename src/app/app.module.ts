@@ -73,6 +73,7 @@ import { ContentComponent } from './components/content/content/content.component
 import { MainComponent } from './layout/main/main.component';
 import { BodyComponent } from './layout/body/body.component';
 import { TrendsSnackbarComponent } from './components/extras/trends-snackbar/trends-snackbar.component';
+import { PulseComponent } from './components/pulse/pulse.component';
 import { environment } from '../environments/environment';
 
 @NgModule({
@@ -89,6 +90,7 @@ import { environment } from '../environments/environment';
     MainComponent,
     BodyComponent,
     TrendsSnackbarComponent,
+    PulseComponent,
   ],
   imports: [
     BrowserModule,
