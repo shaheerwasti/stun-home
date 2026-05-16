@@ -682,9 +682,6 @@ terms above.
 ngx-connection-service
 MIT
 
-ngx-sharebuttons
-MIT
-
 ngx-ui-loader
 MIT
 
