@@ -24,7 +24,8 @@ export class BodyComponent implements OnInit {
   stories: Story[]=[];
   newsroom: newsroom[] =[];
   tag: any;
-  panelOpenState:boolean = false;
+  panelOpenState: boolean = false;
+  shareBase = typeof window !== 'undefined' ? window.location.origin : '';
   constructor(private data: DataService) { }
 
   ngOnInit(): void {

@@ -66,7 +66,6 @@ import { AuthService } from './services/auth.service';
 import { DataService } from './services/data.service';
 import { GithubAuthService } from './services/github-auth.service';
 import { GoogleTagManagerModule } from 'angular-google-tag-manager';
-import { ShareButtonDirective } from 'ngx-sharebuttons';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { DivComponent } from './components/extras/div/div.component';
@@ -118,7 +117,6 @@ import { environment } from '../environments/environment';
     NgxUiLoaderModule.forRoot(ngxUiLoaderConfig),
     BrowserAnimationsModule,
     FontAwesomeModule,
-    ShareButtonDirective,
     ServiceWorkerModule.register('ngsw-worker.js', { enabled: environment.production }),
     ...(environment.gtmId ? [GoogleTagManagerModule.forRoot({ id: environment.gtmId })] : []),
   ],
@@ -129,7 +127,7 @@ import { environment } from '../environments/environment';
     DataService,
     {
       provide: ConnectionServiceOptionsToken,
-      useValue: {}
+      useValue: { heartbeatEnabled: false }
     }
   ],
   bootstrap: [AppComponent]
