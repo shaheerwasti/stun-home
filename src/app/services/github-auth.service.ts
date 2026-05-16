@@ -1,8 +1,9 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { BehaviorSubject, from, interval, Observable, throwError } from 'rxjs';
-import { switchMap, take, filter } from 'rxjs/operators';
+import { BehaviorSubject, Observable } from 'rxjs';
 import { environment } from '../../environments/environment';
+
+const apiBase = environment.vercelApiBase || '';
 
 export interface GitHubUser {
   login: string;
@@ -43,12 +44,11 @@ export class GithubAuthService {
     return localStorage.getItem(STORAGE_TOKEN_KEY);
   }
 
-  // Step 1 — request device + user codes from GitHub
+  // Step 1 — request device + user codes (proxied through Vercel to avoid CORS)
   requestDeviceCode(): Observable<DeviceCodeResponse> {
     return this.http.post<DeviceCodeResponse>(
-      'https://github.com/login/device/code',
-      { client_id: environment.githubClientId, scope: 'read:user gist' },
-      { headers: new HttpHeaders({ Accept: 'application/json' }) }
+      `${apiBase}/api/github-device`,
+      { scope: 'read:user gist' }
     );
   }
 
@@ -57,14 +57,10 @@ export class GithubAuthService {
     return new Observable(observer => {
       const timer = setInterval(async () => {
         try {
-          const res = await fetch('https://github.com/login/oauth/access_token', {
+          const res = await fetch(`${apiBase}/api/github-token`, {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-            body: JSON.stringify({
-              client_id: environment.githubClientId,
-              device_code: deviceCode,
-              grant_type: 'urn:ietf:params:oauth:grant-type:device_code'
-            })
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ device_code: deviceCode })
           });
           const data = await res.json();
 
