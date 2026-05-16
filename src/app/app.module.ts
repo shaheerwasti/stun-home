@@ -2,7 +2,6 @@ import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 import { HttpClientModule } from '@angular/common/http';
 import { ServiceWorkerModule } from '@angular/service-worker';
-import { ConnectionServiceModule, ConnectionServiceOptionsToken } from 'ngx-connection-service';
 import { MatTabsModule } from '@angular/material/tabs';
 import { MatGridListModule } from '@angular/material/grid-list';
 import { MatButtonModule } from '@angular/material/button';
@@ -113,7 +112,6 @@ import { environment } from '../environments/environment';
     MatExpansionModule,
     MatAutocompleteModule,
     MatProgressSpinnerModule,
-    ConnectionServiceModule,
     NgxUiLoaderModule.forRoot(ngxUiLoaderConfig),
     BrowserAnimationsModule,
     FontAwesomeModule,
@@ -125,10 +123,6 @@ import { environment } from '../environments/environment';
     AuthService,
     GithubAuthService,
     DataService,
-    {
-      provide: ConnectionServiceOptionsToken,
-      useValue: { heartbeatEnabled: false }
-    }
   ],
   bootstrap: [AppComponent]
 })
