@@ -1,22 +1,21 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { Observable, of } from 'rxjs';
+import { Observable, of, throwError } from 'rxjs';
 import { catchError, map } from 'rxjs/operators';
 import { Story } from '../shared/story';
 import { newsroom } from '../shared/nr';
 import { environment } from '../../environments/environment';
 
-const trendsFeedUrl    = 'https://us-central1-storytellers-union.cloudfunctions.net/trends';
-const newsroomFeedUrl  = 'https://us-central1-storytellers-union.cloudfunctions.net/newsroomFeed';
-const searchFeedUrl    = 'https://us-central1-storytellers-union.cloudfunctions.net/BebLyjoJKxV9ftplsGW0apPaMvRNyfUQZBbLKC3Q';
-
 const GAS_LIMIT        = 3;
 const WOEID_URL        = 'assets/json/woeid.json';
 const NEWSROOMS_URL    = 'assets/json/newsrooms.json';
 
-// If a public Gist ID is set in environment, the newsrooms list is loaded from GitHub
 const GIST_NEWSROOMS_URL = environment.gistNewsroomsId
   ? `https://api.github.com/gists/${environment.gistNewsroomsId}`
+  : null;
+
+const searchUrl = environment.vercelApiBase
+  ? `${environment.vercelApiBase}/api/search`
   : null;
 
 @Injectable({ providedIn: 'root' })
@@ -43,10 +42,13 @@ export class ApiService {
     return this.http.get<newsroom[]>(NEWSROOMS_URL);
   }
 
-  // ── News feed (WP REST via Cloud Function proxy) ──────────────────────────
+  // ── News feed — direct WordPress REST API (no proxy needed) ───────────────
 
-  getnrFeed(url: string, count: number): Observable<any> {
-    return this.http.post<any>(newsroomFeedUrl, { baseUrl: url, storyCount: count });
+  getnrFeed(baseUrl: string, count: number): Observable<any> {
+    const url = `${baseUrl}wp-json/wp/v2/posts?per_page=${count}&_embed`;
+    return this.http.get<any[]>(url).pipe(
+      map(data => ({ message: data }))
+    );
   }
 
   // ── Story Finder search + gas counter (localStorage) ─────────────────────
@@ -58,12 +60,12 @@ export class ApiService {
     if (this.getGasRemaining() <= 0) {
       return of({ message: 'Gas Limit Reached' });
     }
-    return this.http.post<any>(searchFeedUrl, {
+    if (!searchUrl) {
+      return of({ message: { totalResults: 0, articles: [] } });
+    }
+    return this.http.post<any>(searchUrl, {
       ser: data.ser,
-      zuban: data.zuban,
-      uid: data.uid || 'anonymous',
-      dipt: data.dipt,
-      func: 'search'
+      zuban: data.zuban || 'en'
     }).pipe(
       map(res => {
         if (res.message && res.message.totalResults !== 0) {
@@ -90,13 +92,14 @@ export class ApiService {
     localStorage.setItem(this.todayKey(uid), String(remaining));
   }
 
-  // ── Twitter trends ────────────────────────────────────────────────────────
+  // ── Twitter trends (graceful — API may be unavailable) ───────────────────
 
   trendsfeedfeed(woeid: number | null): Observable<any> {
+    const trendsFeedUrl = 'https://us-central1-storytellers-union.cloudfunctions.net/trends';
     if (woeid == null) {
-      return this.http.get(trendsFeedUrl);
+      return this.http.get(trendsFeedUrl).pipe(catchError(() => of(null)));
     }
-    return this.http.post<any>(trendsFeedUrl, { woeid });
+    return this.http.post<any>(trendsFeedUrl, { woeid }).pipe(catchError(() => of(null)));
   }
 
   // ── Share link ────────────────────────────────────────────────────────────

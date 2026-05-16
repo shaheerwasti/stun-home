@@ -143,25 +143,29 @@
             </div>
         </div>
 
-        <div class="columns disable-text-selection" style="margin: 2%;">
-            <div *ngFor="let trend of trends; let i = index" class="column">
+        <div *ngIf="trendsUnavailable" class="trends-offline">
+            <mat-icon style="font-size:36px;height:36px;width:36px;color:#aaa;">wifi_off</mat-icon>
+            <p style="margin-top:8px;color:#666;font-family:'Playfair Display',serif;">
+                Twitter / X trends are currently unavailable.<br>
+                <span style="font-size:12px;font-weight:normal;">The trends API now requires a paid subscription.</span>
+            </p>
+        </div>
 
+        <div *ngIf="!trendsUnavailable" class="columns disable-text-selection" style="margin: 2%;">
+            <div *ngFor="let trend of trends; let i = index" class="column">
                 <div class='head'>
                     <span class='headline hl7' [innerHTML]="trend.name"></span>
                     <figure class="figure">
                         <figcaption class="figcaption">
-                            ( <a href="{{trend.url}}" target="_blank">link</a> - count : {{trend.tweet_volume}})
+                            (<a href="{{trend.url}}" target="_blank">link</a> — {{trend.tweet_volume | number}} tweets)
                         </figcaption>
                     </figure>
                 </div>
-
             </div>
         </div>
 
-        <div class="subhead" style="text-transform: lowercase !important;font-size: 10px !important;">
-            Finding the most acurate trends is not possible. These trends are asserted from twitter using WOEID:
-            '{{wehereOnEarthId.woeid}}', CC: '{{wehereOnEarthId.countryCode}}' and verified against our internal network
-            contracts
+        <div *ngIf="!trendsUnavailable" class="subhead" style="text-transform:lowercase;font-size:10px;">
+            Trends sourced via Twitter/X for WOEID: '{{wehereOnEarthId?.woeid}}', CC: '{{wehereOnEarthId?.countryCode}}'
         </div>
     </mat-tab>
 

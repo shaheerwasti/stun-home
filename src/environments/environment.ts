@@ -4,12 +4,10 @@
 export const environment = {
   production: false,
   gtmId: 'GTM-N9M94T3',
-
-  // GitHub OAuth App client_id — create one at github.com/settings/developers
-  // Enable "Device Flow" on the OAuth App settings page.
   githubClientId: 'Ov23liKkJKgXxZL5fBZE',
+  gistNewsroomsId: '',
 
-  // (Optional) Public GitHub Gist ID containing newsrooms.json
-  // Leave empty to use the local src/assets/json/newsrooms.json file.
-  gistNewsroomsId: ''
+  // Vercel project URL — set to your deployment URL in environment.prod.ts
+  // For local dev, run `vercel dev` and it will be http://localhost:3000
+  vercelApiBase: 'http://localhost:3000'
 };

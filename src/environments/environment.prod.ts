@@ -1,10 +1,10 @@
 export const environment = {
   production: true,
   gtmId: 'GTM-N9M94T3',
-
-  // Set via CI/CD secret: GITHUB_CLIENT_ID
   githubClientId: 'Ov23liKkJKgXxZL5fBZE',
+  gistNewsroomsId: '',
 
-  // Set to your public Gist ID once you publish the newsrooms list
-  gistNewsroomsId: ''
+  // Injected at build time via CI secret VERCEL_API_BASE
+  // e.g. https://storytellers-union.vercel.app
+  vercelApiBase: ''
 };

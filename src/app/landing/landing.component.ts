@@ -99,6 +99,7 @@ export class LandingComponent implements OnInit {
   errorMessage: string = '';
   datetime: any =[];
   trends: any=[];
+  trendsUnavailable: boolean = false;
   errors: any=[];
   nav: any=[];
   as_of: any=[];
@@ -429,48 +430,26 @@ export class LandingComponent implements OnInit {
   { 
     
     
-    if(vali==null){
-      this.wehereOnEarthId = {woeid:23424922,countryCode:"PK"};
-        this.api.trendsfeedfeed(null).subscribe((res:any)=>{
-        this.trends=[];  
-        var dump = res[0].trends;
-          this.as_of= new Date(res[0].as_of);
-          for (const d of (dump as any)) {
-             this.trends.push(
-              { name: d.name,
-                url: d.url,
-                tweet_volume: d.tweet_volume
-              }
-             )
-             //console.log(d);
-          }
-          //console.log(this.trends);
-          //trends
-        })
-    }
-    else
-    {
-      
-      const woeidobj = this.woeid.filter(e => Object.values(e).some(v => String(v).includes(vali)));
-      //console.log(woeidobj[0])
-      this.wehereOnEarthId = woeidobj[0];
-      this.api.trendsfeedfeed(woeidobj[0].woeid).subscribe((res:any)=>{
-        this.trends=[];  
-        var dump = res[0].trends;
-          this.as_of= new Date(res[0].as_of);
-          for (const d of (dump as any)) {
-             this.trends.push(
-              { name: d.name,
-                url: d.url,
-                tweet_volume: d.tweet_volume
-              }
-             )
-             //console.log(d);
-          }
-          //console.log(this.trends);
-          //trends
-        })
-    }
+    const woeidval = vali == null ? null : (this.woeid.filter(e => Object.values(e).some(v => String(v).includes(vali)))[0]?.woeid ?? null);
+    this.wehereOnEarthId = vali == null
+      ? { woeid: 23424922, countryCode: 'PK' }
+      : (this.woeid.filter(e => Object.values(e).some(v => String(v).includes(vali)))[0] ?? { woeid: 23424922, countryCode: 'PK' });
+
+    this.trendsUnavailable = false;
+    this.api.trendsfeedfeed(woeidval).subscribe((res: any) => {
+      if (!res || !res[0] || !res[0].trends) {
+        this.trendsUnavailable = true;
+        return;
+      }
+      this.trends = [];
+      const dump = res[0].trends;
+      this.as_of = new Date(res[0].as_of);
+      for (const d of (dump as any)) {
+        this.trends.push({ name: d.name, url: d.url, tweet_volume: d.tweet_volume });
+      }
+    }, () => {
+      this.trendsUnavailable = true;
+    });
     
   }
 
