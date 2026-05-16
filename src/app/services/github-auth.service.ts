@@ -68,11 +68,12 @@ export class GithubAuthService {
             clearInterval(timer);
             observer.next(data.access_token);
             observer.complete();
-          } else if (data.error === 'access_denied' || data.error === 'expired_token') {
+          } else if (data.error === 'authorization_pending' || data.error === 'slow_down') {
+            // keep polling
+          } else if (data.error) {
             clearInterval(timer);
             observer.error(new Error(data.error_description || data.error));
           }
-          // authorization_pending and slow_down — keep polling
         } catch (err) {
           clearInterval(timer);
           observer.error(err);
