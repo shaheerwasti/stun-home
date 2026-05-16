@@ -34,7 +34,6 @@ import {
 } from "@angular/animations";
 import { from,of } from 'rxjs';
 import { delay } from 'rxjs/operators';
-import { ConnectionService } from 'ngx-connection-service';
 
 export interface User {
   name: string;
@@ -135,7 +134,7 @@ export class LandingComponent implements OnInit {
     }
   }
   
-  constructor(private api: ApiService,private ngxService: NgxUiLoaderService,private meta: Meta, private route: ActivatedRoute, private gtmService: GoogleTagManagerService, public matDialog: MatDialog,changeDetectorRef: ChangeDetectorRef, media: MediaMatcher,public authService: AuthService,private data: DataService,private connectionService:ConnectionService,private _snackBar: MatSnackBar) {
+  constructor(private api: ApiService,private ngxService: NgxUiLoaderService,private meta: Meta, private route: ActivatedRoute, private gtmService: GoogleTagManagerService, public matDialog: MatDialog,changeDetectorRef: ChangeDetectorRef, media: MediaMatcher,public authService: AuthService,private data: DataService,private _snackBar: MatSnackBar) {
     //SEO TAGS
     this.meta.addTag({ name: 'description', content: 'Register your newsroom with our network to increase 10% viewership in just first month for free' });
     this.meta.addTag({ name: 'author', content: 'Storytellers Union' });
@@ -148,18 +147,8 @@ export class LandingComponent implements OnInit {
     this._mobileQueryListener = () => changeDetectorRef.detectChanges();
     this.mobileQuery.addListener(this._mobileQueryListener);
 
-    this.connectionService.monitor().subscribe((state: any) => {
-      this.isConnected = state?.hasNetworkConnection ?? state ?? true;
-      if (this.isConnected) {
-        this.status = "ONLINE";
-        this.getNrs();
-      }
-      else {
-        this.status = "OFFLINE";
-        this.isloadshow = this.isloadshow ? false : true;
-        this.isdivshow = this.isdivshow ? false : true;
-      }
-    })
+    this.isConnected = navigator.onLine;
+    this.status = this.isConnected ? 'ONLINE' : 'OFFLINE';
   
     //sharing post link model code
     if (this.route.snapshot.queryParams['id'] && this.route.snapshot.queryParams['tag']) {

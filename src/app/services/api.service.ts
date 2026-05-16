@@ -94,12 +94,9 @@ export class ApiService {
 
   // ── Twitter trends (graceful — API may be unavailable) ───────────────────
 
-  trendsfeedfeed(woeid: number | null): Observable<any> {
-    const trendsFeedUrl = 'https://us-central1-storytellers-union.cloudfunctions.net/trends';
-    if (woeid == null) {
-      return this.http.get(trendsFeedUrl).pipe(catchError(() => of(null)));
-    }
-    return this.http.post<any>(trendsFeedUrl, { woeid }).pipe(catchError(() => of(null)));
+  trendsfeedfeed(_woeid: number | null): Observable<any> {
+    // Twitter/X trends API is paid-only and the Firebase proxy is decommissioned
+    return of(null);
   }
 
   // ── Share link ────────────────────────────────────────────────────────────
