@@ -39,7 +39,7 @@ const ngxUiLoaderConfig: NgxUiLoaderConfig = {
   "gap": 24,
   "logoPosition": "center-center",
   "logoSize": 70,
-  "logoUrl": "assets/load.png",
+  "logoUrl": "",
   "masterLoaderId": "master",
   "overlayBorderRadius": "0",
   "overlayColor": "rgba(40, 40, 40, 0.8)",
@@ -120,7 +120,7 @@ import { environment } from '../environments/environment';
     FontAwesomeModule,
     ShareButtonDirective,
     ServiceWorkerModule.register('ngsw-worker.js', { enabled: environment.production }),
-    GoogleTagManagerModule.forRoot({ id: environment.gtmId }),
+    ...(environment.gtmId ? [GoogleTagManagerModule.forRoot({ id: environment.gtmId })] : []),
   ],
   providers: [
     ApiService,
